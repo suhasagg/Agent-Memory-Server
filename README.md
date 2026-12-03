@@ -2401,3 +2401,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** No guarantee of complete external erasure without verification; test deletion replay and isolation.
 
 References: [Azure architecture center](https://learn.microsoft.com/en-us/azure/architecture/) · [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
+
+## Amazon / AWS engineering — repository-specific visual gallery
+
+**AgentCore memory interoperability.** Reuse FastAPI, PostgreSQL/pgvector, Redis and four distinct memory products.
+
+Independent proposed adaptations, not internal Amazon architectures or live deployment claims.
+
+### 01. AgentCore session bridge
+
+![Agent-Memory-Server: AgentCore session bridge](docs/graphics/amazon-aws/01-agentcore-session-bridge.svg)
+
+**Concept and step-by-step workflow:** Validate actor and map session to application thread; persist minimal events and retrieve only authorized context.
+
+**Diagram reading guide:** Actor identity → Session mapping → Working memory → AgentCore event adapter → Scoped recall. Logical stages; branching and conditions follow the explanation.
+
+**How to adapt the current repository:** Add an AgentCore Memory adapter beside existing storage interfaces; retain Redis for transient state and explicit local memory semantics.
+
+**Expected outputs, failure handling and validation:** Reject cross-actor access, duplicate event and expired context.
+
+### 02. Episodic outcome consolidation
+
+![Agent-Memory-Server: Episodic outcome consolidation](docs/graphics/amazon-aws/02-episodic-outcome-consolidation.svg)
+
+**Concept and step-by-step workflow:** Record actual outcome and reviewed evidence, not model guesses; retrieve historical decisions under current permission.
+
+**Diagram reading guide:** Completed run → Verified outcome → Source revision → Episodic record → Future recall. Logical stages; branching and conditions follow the explanation.
+
+**How to adapt the current repository:** Reuse episodic store; map supported AgentCore summary strategies to explicit records rather than assume equivalence.
+
+**Expected outputs, failure handling and validation:** Test failed runs, stale source and unsupported conclusions.
+
+### 03. Semantic facts and procedures
+
+![Agent-Memory-Server: Semantic facts and procedures](docs/graphics/amazon-aws/03-semantic-facts-and-procedures.svg)
+
+**Concept and step-by-step workflow:** Verify facts against source, preserve contradictory revisions and separate reusable procedure from authority.
+
+**Diagram reading guide:** Candidate fact → Authoritative evidence → Conflict check → Semantic store → Procedure reference. Logical stages; branching and conditions follow the explanation.
+
+**How to adapt the current repository:** Reuse semantic and procedural memory; attach S3 object version or approved tool evidence; enforce IAM outside memory.
+
+**Expected outputs, failure handling and validation:** Test poisoned memory and revoked access.
+
+### 04. Memory expiry and deletion
+
+![Agent-Memory-Server: Memory expiry and deletion](docs/graphics/amazon-aws/04-memory-expiry-and-deletion.svg)
+
+**Concept and step-by-step workflow:** Resolve scoped records, delete supported copies and verify retrieval cannot return removed evidence.
+
+**Diagram reading guide:** Deletion request → Persistent records → Redis cache → Derived index → Verified disposition. Logical stages; branching and conditions follow the explanation.
+
+**How to adapt the current repository:** Extend deletion lifecycle to optional AgentCore storage and S3 artifacts only where supported; document backup retention.
+
+**Expected outputs, failure handling and validation:** Test stale index and repeated deletion; no external erasure guarantee.
+
+### 05. Scoped vector recall
+
+![Agent-Memory-Server: Scoped vector recall](docs/graphics/amazon-aws/05-scoped-vector-recall.svg)
+
+**Concept and step-by-step workflow:** Apply trusted tenant filter before ranking, recheck current permissions, return bounded cited context.
+
+**Diagram reading guide:** Workload principal → Tenant filter → pgvector ranking → Source recheck → Context bundle. Logical stages; branching and conditions follow the explanation.
+
+**How to adapt the current repository:** Deploy existing PostgreSQL on compatible RDS and Redis on ElastiCache only after testing; optional Bedrock embeddings require versioned index.
+
+**Expected outputs, failure handling and validation:** Test wrong tenant and embedding drift.
+
+### 06. Memory regression
+
+![Agent-Memory-Server: Memory regression](docs/graphics/amazon-aws/06-memory-regression.svg)
+
+**Concept and step-by-step workflow:** Replay scoped tasks, compare relevant evidence and lifecycle invariants, evaluate recall separately from security.
+
+**Diagram reading guide:** Synthetic session → Recall precision → Revocation → Restart → Evaluation report. Logical stages; branching and conditions follow the explanation.
+
+**How to adapt the current repository:** Extend existing tests with mock AgentCore events and IAM claims; no live credentials.
+
+**Expected outputs, failure handling and validation:** No measured AWS memory benchmark.
+
+References: [AWS architecture center](https://aws.amazon.com/architecture/) · [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html).
