@@ -2321,3 +2321,83 @@ Independent proposed adaptations; no live Meta integration, official affiliation
 **Expected outputs, failure handling and validation:** No claimed live Meta integration, production SLA or benchmark superiority.
 
 Official references: [Meta developer docs](https://developers.facebook.com/docs/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview).
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Durable four-layer memory for Microsoft enterprise agents.** Reuse existing FastAPI, PostgreSQL/pgvector, Redis and distinct working, episodic, semantic, procedural memory products. Add Entra-scoped Microsoft 365 provenance as an optional adapter.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Four-layer agent memory selection
+
+![Agent-Memory-Server: Four-layer agent memory selection](docs/graphics/microsoft-azure/01-four-layer-agent-memory-selection.svg)
+
+**Concept and step-by-step workflow:** Determine which memory type the task needs. Retrieve current working state, prior decisions, verified facts and procedure references independently under scope, then assemble bounded context.
+
+**Diagram reading guide:** Workplace agent context → Working state; Workplace agent context → Episodic decisions; Workplace agent context → Semantic facts; Workplace agent context → Procedural rules; Working state → Scoped context bundle; Episodic decisions → Scoped context bundle; Semantic facts → Scoped context bundle; Procedural rules → Scoped context bundle. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse four-layer taxonomy and retrieval API; add account and Microsoft resource provenance to memory records, with separate namespace per tenant/workload.
+
+**Expected outputs, failure handling and validation:** Test incorrect memory type, stale fact and cross-tenant access; stored policy cannot grant authority.
+
+### 02. Redis working memory lifecycle
+
+![Agent-Memory-Server: Redis working memory lifecycle](docs/graphics/microsoft-azure/02-redis-working-memory-lifecycle.svg)
+
+**Concept and step-by-step workflow:** Keep transient task context separate from persistent facts; record typed tool results and checkpoint pointer, expire working state under configured policy.
+
+**Diagram reading guide:** Thread created → Task progress; Task progress → Tool result; Tool result → Checkpoint pointer; Checkpoint pointer → TTL expiry. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse Redis working-memory boundary; map Foundry hosted invocation or Work IQ thread to application thread ID without assuming platform session equals storage key.
+
+**Expected outputs, failure handling and validation:** Test duplicate thread event, restart and TTL; expired working state must not reappear in recall.
+
+### 03. Episodic decision recall
+
+![Agent-Memory-Server: Episodic decision recall](docs/graphics/microsoft-azure/03-episodic-decision-recall.svg)
+
+**Concept and step-by-step workflow:** Retrieve a prior reviewed decision with source references, verify present permissions and validity, return historical context rather than current authorization.
+
+**Diagram reading guide:** Employee question → Find reviewed run; Find reviewed run → Check source access; Check source access → Validate time and scope; Validate time and scope → Historical rationale. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse episodic memory and ranking; add approved M365 document or meeting references and review metadata only when permitted.
+
+**Expected outputs, failure handling and validation:** Revoked source access or missing review causes omission; no unsupported current facts.
+
+### 04. Semantic consolidation pipeline
+
+![Agent-Memory-Server: Semantic consolidation pipeline](docs/graphics/microsoft-azure/04-semantic-consolidation-pipeline.svg)
+
+**Concept and step-by-step workflow:** Consolidate candidate facts only when supported, preserve contradictory versions and source validity; do not overwrite verified facts with untrusted model guesses.
+
+**Diagram reading guide:** Candidate facts → Authoritative source evidence; Authoritative source evidence → Conflict detection; Conflict detection → Versioned fact; Versioned fact → Provenance index. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse semantic memory lifecycle; add approved Graph/Work IQ source reference and revision contract; keep authoritative read adapter separate.
+
+**Expected outputs, failure handling and validation:** Test conflicting file revisions and unsupported assertions; retain uncertainty rather than overwrite.
+
+### 05. Entra and vector retrieval boundary
+
+![Agent-Memory-Server: Entra and vector retrieval boundary](docs/graphics/microsoft-azure/05-entra-and-vector-retrieval-boundary.svg)
+
+**Concept and step-by-step workflow:** Authenticate caller, filter before vector ranking and recheck source permission when needed. Redact sensitive output and enforce context budget.
+
+**Diagram reading guide:** Caller identity → Tenant and purpose filter; Tenant and purpose filter → pgvector rank; pgvector rank → Current access recheck; Current access recheck → Authorized context. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Map verified Entra claims into existing tenant filter; optionally deploy Azure Database for PostgreSQL and managed Redis after network/security tests.
+
+**Expected outputs, failure handling and validation:** Test malicious scope, stale cache and source revocation; no unauthorized chunk enters model.
+
+### 06. Memory deletion and evaluation
+
+![Agent-Memory-Server: Memory deletion and evaluation](docs/graphics/microsoft-azure/06-memory-deletion-and-evaluation.svg)
+
+**Concept and step-by-step workflow:** Resolve requested records, remove supported copies and verify cache/index consistency; document audit and backup retention. Evaluate recall separately from deletion.
+
+**Diagram reading guide:** Scoped deletion → Persistent records; Scoped deletion → Redis and derived index; Persistent records → Verification; Redis and derived index → Verification; Verification → Audit disposition. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse retention/deletion lifecycle; implement any Azure backup and external source deletion hooks separately, test with fictional business records.
+
+**Expected outputs, failure handling and validation:** No guarantee of complete external erasure without verification; test deletion replay and isolation.
+
+References: [Azure architecture center](https://learn.microsoft.com/en-us/azure/architecture/) · [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
