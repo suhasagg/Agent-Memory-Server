@@ -2217,3 +2217,107 @@ This repository is provided as an Apache-2.0-style project scaffold. Review and 
 ```
 
 **The production mental model:** memory is not “put text into a vector DB and search it later.” It is a governed, multi-tenant knowledge lifecycle with explicit semantics, provenance, quality measurement, reliability boundaries, security controls, and deletion guarantees.
+
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Muse-style four-layer durable memory for business agent workloads.** Reuse documented FastAPI, PostgreSQL/pgvector and Redis memory plane, with working, episodic, semantic and procedural data products. Add explicit business-channel provenance and scoped recall; do not assume current Meta account integration.
+
+Independent proposed adaptations; no live Meta integration, official affiliation, internal architecture or measured outcomes claimed. Validate API version, app review, permissions and platform terms before implementing.
+
+### 01. Four memory product topology
+
+![Agent-Memory-Server: Four memory product topology](docs/graphics/meta-facebook/01-four-memory-product-topology.svg)
+
+**Concept and step-by-step workflow:** Separate transient task state from past decisions, verified business facts and policy/skills. Retrieve only needed memory type and enforce scope before ranking.
+
+**Diagram reading guide:** Business agent context → Working state; Business agent context → Episodic runs; Business agent context → Semantic facts; Business agent context → Procedural constraints; Working state → Scoped retrieval; Episodic runs → Scoped retrieval; Semantic facts → Scoped retrieval; Procedural constraints → Scoped retrieval. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse existing memory taxonomy and stores; add Meta business account/channel namespace and explicit source provenance.
+
+**Expected outputs, failure handling and validation:** Do not merge private personal chats across tenants; unknown purpose denied.
+
+### 02. Business conversation working state
+
+![Agent-Memory-Server: Business conversation working state](docs/graphics/meta-facebook/02-business-conversation-working-state.svg)
+
+**Concept and step-by-step workflow:** Store minimal current conversation context and typed task progress, checkpoint before handoff, expire working records under configured policy.
+
+**Diagram reading guide:** Authorized message event → Current task state → Tool result → Handoff checkpoint → TTL expiry. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse Redis/working-memory boundary; add event idempotency and scoped thread/account mapping for approved channel adapters.
+
+**Expected outputs, failure handling and validation:** Replay cannot create duplicate working record; retention expiry must remove from recall.
+
+### 03. Episodic decision recall
+
+![Agent-Memory-Server: Episodic decision recall](docs/graphics/meta-facebook/03-episodic-decision-recall.svg)
+
+**Concept and step-by-step workflow:** Find past approved business decision, inspect timestamp/source/permission and return historical rationale, not current authorization to act.
+
+**Diagram reading guide:** New business question → Retrieve prior reviewed run → Check source validity → Select cited decision → Return historical context. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse episodic storage and ranking; store reviewed Ads analysis or support outcome with account and revision fields.
+
+**Expected outputs, failure handling and validation:** Expired or inaccessible record not returned; no inferred current customer state.
+
+### 04. Semantic fact consolidation
+
+![Agent-Memory-Server: Semantic fact consolidation](docs/graphics/meta-facebook/04-semantic-fact-consolidation.svg)
+
+**Concept and step-by-step workflow:** Compare candidate facts with authoritative approved sources, resolve version/contradiction or preserve uncertainty before consolidation.
+
+**Diagram reading guide:** Candidate memory facts → Catalog evidence; Candidate memory facts → Approved policy source; Catalog evidence → Validate and consolidate; Approved policy source → Validate and consolidate. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse memory lifecycle/consolidation; add versioned catalog and business-policy source types, do not treat message text as fact.
+
+**Expected outputs, failure handling and validation:** Conflicting price or unsupported claim remains unverified; reread retailer data before transaction.
+
+### 05. Procedural memory safety
+
+![Agent-Memory-Server: Procedural memory safety](docs/graphics/meta-facebook/05-procedural-memory-safety.svg)
+
+**Concept and step-by-step workflow:** Recall approved procedure and policy references for task, but deterministic runtime remains authority for permission and effect.
+
+**Diagram reading guide:** Procedure record → Allowed capability; Procedure record → Policy version; Procedure record → Approval requirement; Agent identity → Procedure record; Procedure record → Audit evidence. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse procedural memory; add Meta channel-specific rules as versioned references verified separately.
+
+**Expected outputs, failure handling and validation:** Stored instructions cannot override current policy or grant send permission.
+
+### 06. Scoped vector retrieval pipeline
+
+![Agent-Memory-Server: Scoped vector retrieval pipeline](docs/graphics/meta-facebook/06-scoped-vector-retrieval-pipeline.svg)
+
+**Concept and step-by-step workflow:** Apply tenant/purpose scope before pgvector/semantic ranking, check source and TTL, return bounded context with citations.
+
+**Diagram reading guide:** Caller tenant and purpose → Filter allowed records → Vector and recency rank → Source validation → Context bundle. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse documented retrieval and PostgreSQL/pgvector; add channel/account filters and explicit record validity.
+
+**Expected outputs, failure handling and validation:** Test cross-tenant retrieval, stale Redis cache and stored injection; no raw token in context.
+
+### 07. Retention and deletion workflow
+
+![Agent-Memory-Server: Retention and deletion workflow](docs/graphics/meta-facebook/07-retention-and-deletion-workflow.svg)
+
+**Concept and step-by-step workflow:** Resolve affected scoped memory records, remove supported copies and verify cache/index consistency; document backup and audit retention limits.
+
+**Diagram reading guide:** Deletion request → Working cache; Deletion request → Persistent records; Deletion request → Derived index; Working cache → Verified disposition; Persistent records → Verified disposition; Derived index → Verified disposition. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse privacy/retention lifecycle, add proposed Meta channel event deletion/revocation mapping; implement missing external deletion hooks separately.
+
+**Expected outputs, failure handling and validation:** No guarantee of deletion across unimplemented external services; verify actual storage state.
+
+### 08. Memory architecture evaluation
+
+![Agent-Memory-Server: Memory architecture evaluation](docs/graphics/meta-facebook/08-memory-architecture-evaluation.svg)
+
+**Concept and step-by-step workflow:** Use fictional business events and reviewed decisions to test memory type selection, evidence recall, expiration, isolation and restart.
+
+**Diagram reading guide:** Independent dimensions: Type routing; Recall precision; Tenant isolation; TTL expiry; Consolidation integrity; Recovery. No measured values are implied.
+
+**How to adapt the current repository:** Extend existing memory tests with mock Meta provenance and adversarial stored instruction cases.
+
+**Expected outputs, failure handling and validation:** No claimed live Meta integration, production SLA or benchmark superiority.
+
+Official references: [Meta developer docs](https://developers.facebook.com/docs/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview).
